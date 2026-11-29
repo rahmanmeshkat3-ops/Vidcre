@@ -1,0 +1,19 @@
+name: Render
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip secret-worship-reel.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+        working-directory: secret-worship-reel
+      - run: npx remotion render src/index.ts Main out/video.mp4
+        working-directory: secret-worship-reel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: secret-worship-reel/out/video.mp4
